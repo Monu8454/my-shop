@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tea Shop – Input/Output Demo</title>
+  <style>
+    :root{--bg:#f9fafb;--card:#ffffff;--text:#111827;--muted:#6b7280;--accent:#2563eb;--danger:#dc2626}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Noto Sans','Helvetica Neue',Arial,'Apple Color Emoji','Segoe UI Emoji';background:var(--bg);color:var(--text)}
+    .container{max-width:900px;margin:24px auto;padding:16px}
+    .card{background:var(--card);border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.06);padding:20px}
+    h1{margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .col-6{grid-column:span 6}
+    .col-12{grid-column:span 12}
+    @media (max-width:720px){.col-6{grid-column:span 12}}
+    label{display:block;font-size:14px;color:#374151;margin:6px 0}
+    input,select,button{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;font:inherit}
+    input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+    button{cursor:pointer;border:none;background:var(--accent);color:#fff;font-weight:600}
+    button.secondary{background:#1118270d;color:#111827}
+    button.danger{background:var(--danger)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .tag{background:#1118270d;padding:6px 10px;border-radius:999px;font-size:12px}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+    th,td{padding:10px 12px;border-bottom:1px solid #f1f5f9;text-align:left}
+    tfoot td{font-weight:700}
+    .right{text-align:right}
+    .muted{color:var(--muted)}
+    .total{font-size:18px}
+    .receipt{white-space:pre-wrap;background:#0ea5e90d;padding:12px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Tea Shop</h1>
+      <p class="sub">User se input lo aur turant output/bill dikhao.</p>
+
+      <div class="row" style="margin-bottom:10px">
+        <span class="tag">₹ – Rupee Supported</span>
+        <span class="tag">Discount & GST</span>
+        <span class="tag">Print/Reset</span>
+      </div>
+
+      <!-- Input Form -->
+      <div class="grid" style="margin-top:6px">
+        <div class="col-6">
+          <label>Customer Name (optional)</label>
+          <input id="customer" placeholder="Jaise: Monu" />
+        </div>
+        <div class="col-6">
+          <label>Date & Time</label>
+          <input id="datetime" type="datetime-local" />
+        </div>
+
+        <div class="col-6">
+          <label>Tea Type</label>
+          <select id="tea">
+            <option value="masala" data-price="10">Masala Tea — ₹10</option>
+            <option value="ginger" data-price="15">Ginger Tea — ₹15</option>
+            <option value="lemon" data-price="12">Lemon Tea — ₹12</option>
+            <option value="black" data-price="8">Black Tea — ₹8</option>
+          </select>
+        </div>
+        <div class="col-3">
+          <label>Price (₹/cup)</label>
+          <input id="price" type="number" min="0" step="1" />
+        </div>
+        <div class="col-3">
+          <label>Quantity (cups)</label>
+          <input id="qty" type="number" min="1" step="1" value="1" />
+        </div>
+        <div class="col-6">
+          <button id="add">+ Add to Bill</button>
+        </div>
+        <div class="col-6">
+          <button id="reset" class="secondary">Reset</button>
+        </div>
+      </div>
+
+      <!-- Items Table -->
+      <div class="card" style="margin-top:16px">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Items</h3>
+          <small class="muted">Row delete karne ke liye 🗑️ dabaye</small>
+        </div>
+        <table id="items">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tea</th>
+              <th class="right">Price (₹)</th>
+              <th class="right">Qty</th>
+              <th class="right">Line Total (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="right">Subtotal</td>
+              <td class="right" id="subtotal">0</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td colspan="3" class="right">Discount (%)</td>
+              <td class="right"><input id="discount" type="number" min="0" max="100" step="1" value="0" style="width:90px"></td>
+              <td class="right" id="discountAmt">0</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td colspan="4" class="right">GST (5%)</td>
+              <td class="right" id="gst">0</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td colspan="4" class="right total">Grand Total</td>
+              <td class="right total" id="grand">0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="row" style="margin-top:12px">
+          <button id="print">🧾 Print Bill</button>
+          <button id="copy" class="secondary">📋 Copy Text Bill</button>
+          <button id
